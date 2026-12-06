@@ -64,7 +64,7 @@ def inject_styles():
     st.markdown(
         """
         <style>
-        .main-header {
+.main-header {
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -76,6 +76,7 @@ def inject_styles():
             padding: 1rem 1.75rem;
             margin-bottom: 1.5rem;
             box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+            overflow: hidden;
         }
         .header-logo-left img {
             height: 48px;
@@ -83,10 +84,10 @@ def inject_styles():
             object-fit: contain;
         }
         .header-logo-right img {
-            height: 88px;
+            height: 130px;
             width: auto;
             object-fit: contain;
-            margin: -14px 0;
+            margin: -34px -12px;
         }
         .header-center {
             text-align: center;
