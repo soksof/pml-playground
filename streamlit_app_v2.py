@@ -192,14 +192,16 @@ def render_footer():
                 <a href="{PHAROS_URL}" target="_blank" rel="noopener noreferrer">
                     <img src="{PHAROS_LOGO}" alt="Pharos Greek AI Factory" />
                 </a>
-                <div class="footer-divider"></div>
-                <a href="{ILSP_URL}" target="_blank" rel="noopener noreferrer">
-                    <img src="{ILSP_LOGO}" alt="Athena R.C. / ILSP" />
-                </a>
             </div>
             <div class="footer-divider"></div>
             <div class="footer-powered">
                 Powered by <strong>Phos-14B-preview</strong> + <strong>Llama-Krikri-8B-Instruct-v1.5</strong>
+            </div>
+            <div class="footer-divider"></div>
+            <div class="footer-logos">
+                <a href="{ILSP_URL}" target="_blank" rel="noopener noreferrer">
+                    <img src="{ILSP_LOGO}" alt="Athena R.C. / ILSP" />
+                </a>
             </div>
         </div>
         """,
