@@ -171,7 +171,7 @@ def render_header():
             <div class="header-center">
                 <h1 class="header-title">
                     <a href="{PROGRAM_URL}" target="_blank" rel="noopener noreferrer">
-                        Προγραμματίζοντας το Αύριο: Student Showcase
+                        Προγραμματίζοντας το Αύριο<br> Student Showcase
                     </a>
                 </h1>
             </div>
