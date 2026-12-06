@@ -248,11 +248,6 @@ def main():
         st.subheader("Έργα Μαθητών")
         radio_key = f"selected_app_{selected_year}"
         if project_names:
-            if len(project_names) > 1:
-                if st.button("🎲 Τυχαίο Έργο", use_container_width=True):
-                    current = st.session_state.get(radio_key)
-                    choices = [n for n in project_names if n != current] or project_names
-                    st.session_state[radio_key] = random.choice(choices)
             selection = st.radio(
                 "Διαθέσιμες Εφαρμογές:",
                 project_names,
