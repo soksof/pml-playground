@@ -79,12 +79,12 @@ def inject_styles():
             overflow: hidden;
         }
         .header-logo-left img {
-            height: 48px;
+            height: 60px;
             width: auto;
             object-fit: contain;
         }
         .header-logo-right img {
-            height: 150px;
+            height: 200px;
             width: auto;
             object-fit: contain;
             margin: -34px -12px;
