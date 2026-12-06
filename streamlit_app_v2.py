@@ -83,9 +83,10 @@ def inject_styles():
             object-fit: contain;
         }
         .header-logo-right img {
-            height: 54px;
+            height: 88px;
             width: auto;
             object-fit: contain;
+            margin: -14px 0;
         }
         .header-center {
             text-align: center;
@@ -105,21 +106,16 @@ def inject_styles():
         .header-title a:hover {
             text-decoration: underline;
         }
-        .header-subtitle {
-            margin: 0.3rem 0 0;
-            font-size: 0.9rem;
-            color: #475569;
-        }
         .app-footer {
             display: flex;
             align-items: center;
-            justify-content: space-between;
+            justify-content: center;
             flex-wrap: wrap;
-            gap: 1rem;
+            gap: 1.5rem;
             background: #F8FAFC;
             border: 1px solid #E2E8F0;
             border-radius: 12px;
-            padding: 0.8rem 1.4rem;
+            padding: 0.85rem 1.5rem;
             margin-top: 2.5rem;
         }
         .footer-logos {
@@ -152,6 +148,9 @@ def inject_styles():
                 flex-direction: column;
                 text-align: center;
             }
+            .header-logo-right img {
+                margin: 0;
+            }
         }
         </style>
         """,
@@ -159,11 +158,7 @@ def inject_styles():
     )
 
 
-def render_header(selected_year: str, project_count: int, active_app: str | None):
-    subtitle = (
-        f"Κύκλος {selected_year} · {project_count} Έργα"
-        + (f" · Προβολή: {active_app}" if active_app else "")
-    )
+def render_header():
     st.markdown(
         f"""
         <div class="main-header">
@@ -178,7 +173,6 @@ def render_header(selected_year: str, project_count: int, active_app: str | None
                         Προγραμματίζοντας το Αύριο: Student Showcase
                     </a>
                 </h1>
-                <p class="header-subtitle">{subtitle}</p>
             </div>
             <div class="header-logo-right">
                 <img src="{LATSIS_LOGO}" alt="Κοινωφελές Ίδρυμα Ιωάννη Σ. Λάτση" />
@@ -202,8 +196,9 @@ def render_footer():
                     <img src="{ILSP_LOGO}" alt="Athena R.C. / ILSP" />
                 </a>
             </div>
+            <div class="footer-divider"></div>
             <div class="footer-powered">
-                Powered by <strong>Phos-14B-preview</strong>
+                Powered by <strong>Phos-14B-preview</strong> + <strong>Llama-Krikri-8B-Instruct-v1.5</strong>
             </div>
         </div>
         """,
@@ -236,7 +231,10 @@ def main():
                     encoded = base64.b64encode(logo_path.read_bytes()).decode()
                     img_tag = f'<img src="data:image/jpeg;base64,{encoded}" width="140" style="margin: 6px 0;">'
                     if target_url:
-                        st.markdown(f'<a href="{target_url}" target="_blank">{img_tag}</a>', unsafe_allow_html=True)
+                        st.markdown(
+                            f'<a href="{target_url}" target="_blank">{img_tag}</a>',
+                            unsafe_allow_html=True,
+                        )
                     else:
                         st.markdown(img_tag, unsafe_allow_html=True)
                 except Exception as e:
@@ -299,7 +297,7 @@ def main():
     final_endpoint = actual_endpoint if credentials_loaded else endpoint_input
 
     # --- ΚΥΡΙΩΣ ΠΕΡΙΕΧΟΜΕΝΟ ---
-    render_header(selected_year, len(project_names), selection)
+    render_header()
 
     if selection and selection in project_modules:
         try:
