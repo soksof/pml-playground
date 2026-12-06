@@ -84,7 +84,7 @@ def inject_styles():
             object-fit: contain;
         }
         .header-logo-right img {
-            height: 130px;
+            height: 150px;
             width: auto;
             object-fit: contain;
             margin: -34px -12px;
