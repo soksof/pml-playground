@@ -1,3 +1,5 @@
+# Βαλεντίνος Θεοφίλου
+
 import streamlit as st
 import re
 from llm import DEFAULT_MODEL_NAME as MODEL_NAME, query_llm
