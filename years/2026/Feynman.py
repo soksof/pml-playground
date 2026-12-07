@@ -26,8 +26,8 @@ def format_latex_for_streamlit(text: str) -> str:
 def run(api_key: str, api_endpoint: str):
     """Example module."""
     st.header("Feynman (Physics Explainer and solver)")
-    st.caption("Enter a physics problem to solve, a physics concept to explain or get a physics problem to solve for practice")
-    st.write("Enter a topic, choose language, select an academic level and choose the function.")
+    st.caption("Βαλεντίνος Θεοφίλου")
+    st.write("Enter a physics problem to solve, a physics concept to explain or get a physics problem to solve for various academic levels.")
 
     topic_input = st.text_area("Topic", height=100)
 
