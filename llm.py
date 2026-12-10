@@ -5,7 +5,7 @@ from openai import OpenAI, OpenAIError
 logger = logging.getLogger(__name__)
 
 DEFAULT_MODEL_NAME = "phos-m3-14b"
-AVAILABLE_MODELS = ["phos-m3-14b", "krikri-8b"]
+AVAILABLE_MODELS = ["phos-m3-14b", "krikri-8b", "deepseek/deepseek-v4.1-flash-1017"]
 
 
 def get_active_model() -> str:
@@ -18,7 +18,7 @@ def chat_llm(
     api_key: str,
     api_endpoint: str,
     model_name: str | None = None,
-    temperature: float = 0.7,
+    temperature: float = 0.7,"
     max_tokens: int = 8192,
 ) -> str:
     """Execute a multi-turn chat completion request against an OpenAI-compatible endpoint."""
